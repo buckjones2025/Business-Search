@@ -1,20 +1,54 @@
-<input type="text" id="companyName" placeholder="Enter company name" />
-<button onclick="searchCompany()">Search</button>
-<ul id="results"></ul>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Business Search</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    input, button {
+      padding: 8px;
+      font-size: 16px;
+      margin-right: 10px;
+    }
+    ul {
+      margin-top: 20px;
+      padding-left: 0;
+      list-style-type: none;
+    }
+    li {
+      margin-bottom: 8px;
+      background: #f0f0f0;
+      padding: 6px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Business Search</h2>
+  <input type="text" id="companyName" placeholder="Enter company name" />
+  <button onclick="searchCompany()">Search</button>
+  <ul id="results"></ul>
 
-<script>
-async function searchCompany() {
-  const name = document.getElementById('companyName').value;
-  const response = await fetch(`https://api.opencorporates.com/v0.4/companies/search?q=${encodeURIComponent(name)}`);
-  const data = await response.json();
-  const results = data.results.companies;
+  <script>
+    async function searchCompany() {
+      const name = document.getElementById('companyName').value;
+      if (!name) return;
 
-  const list = document.getElementById('results');
-  list.innerHTML = '';
-  results.forEach(c => {
-    const li = document.createElement('li');
-    li.textContent = `${c.company.name} (${c.company.jurisdiction_code})`;
-    list.appendChild(li);
-  });
-}
-</script>
+      const response = await fetch(`https://api.opencorporates.com/v0.4/companies/search?q=${encodeURIComponent(name)}`);
+      const data = await response.json();
+      const results = data.results.companies;
+
+      const list = document.getElementById('results');
+      list.innerHTML = '';
+      results.forEach(c => {
+        const li = document.createElement('li');
+        li.textContent = `${c.company.name} (${c.company.jurisdiction_code})`;
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
